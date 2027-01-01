@@ -35,7 +35,11 @@ A personal web page that introduces me. It is built with only HTML, CSS and Java
 
 ## How dark mode works (event → state → render)
 
-<!-- Write about 5 sentences in your own words. -->
+1. **Event:** The user clicks the moon button (🌙) at the top right of the page.
+2. **State:** The variable `theme` changes from light to dark, or from dark back to light.
+3. **Save:** The new value is saved in localStorage, so the page keeps the same mode after a reload.
+4. **Render:** The colors of the page change from light to dark, and the icon on the button changes from the moon (🌙) to the sun (☀️).
+5. This is useful because it makes the page easier and more comfortable for the user to look at.
 
 ## How to run
 
