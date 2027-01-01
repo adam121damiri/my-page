@@ -31,7 +31,7 @@ A personal web page that introduces me. It is built with only HTML, CSS and Java
 
 | Desktop | Mobile | Dark mode |
 |---------|--------|-----------|
-| ![Desktop](images/screenshot-desktop.png) | ![Mobile](images/screenshot-mobile.png) | ![Dark mode](images/screenshot-dark.png) |
+| ![Desktop](images/screenshot-desktop.png) | ![Mobile](images/screenshot-mobile.jpg) | ![Dark mode](images/screenshot-dark.png) |
 
 ## How dark mode works (event → state → render)
 
