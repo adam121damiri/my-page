@@ -27,6 +27,13 @@ A personal web page that introduces me. It is built with only HTML, CSS and Java
 - Form check: required fields, email format, error under each field, success message
 - GitHub API with 4 states: loading, success, error (with Try again button) and empty
 
+### Bonus
+
+- Filter buttons to show projects by language
+- Typing effect: the Hero sentence appears one letter at a time
+- Follows the computer's dark mode setting on the first visit (prefers-color-scheme)
+- A button to switch between English and Indonesian (saved after a reload)
+
 ## Screenshots
 
 | Desktop | Mobile | Dark mode |

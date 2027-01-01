@@ -13,6 +13,117 @@ const USE_SAMPLE_DATA = false; // true = practice file, false = real GitHub API
 const SAMPLE_DATA_URL = "data/sample-repos.json";
 
 /* ---------------------------------------------------------
+   Bonus: English / Indonesian texts
+   (the button and render are at the end of this file)
+   --------------------------------------------------------- */
+const LANG_KEY = "lang";
+
+const TEXT = {
+  en: {
+    "page.title": "Adam Damiri | Introduction",
+    "lang.switch": "Switch to Indonesian",
+    "nav.about": "About",
+    "nav.skills": "Skills",
+    "nav.projects": "Projects",
+    "nav.contact": "Contact",
+    "menu.open": "Open menu",
+    "menu.close": "Close menu",
+    "theme.toDark": "Switch to dark mode",
+    "theme.toLight": "Switch to light mode",
+    "hero.greeting": "Hello, I am",
+    "hero.intro": "Keep dreaming until you cannot sleep, so you can make it come true.",
+    "hero.btnProjects": "See my projects",
+    "hero.btnContact": "Contact me",
+    "about.title": "About Me",
+    "about.alt": "Photo of Adam Damiri",
+    "about.p1": "Hello, I am Adam Damiri from Indonesia.",
+    "about.p2": "As an engineer, I want to make things easy again in the field of technology.",
+    "about.p3": "My goal is to build technology for education.",
+    "skills.title": "Skills",
+    "projects.title": "Projects",
+    "projects.desc": "My public repositories on GitHub.",
+    "projects.loading": "Loading projects...",
+    "projects.error": "Cannot load projects.",
+    "projects.retry": "Try again",
+    "projects.empty": "No projects to show.",
+    "projects.all": "All",
+    "projects.other": "Other",
+    "projects.noDesc": "No description yet.",
+    "projects.view": "View on GitHub →",
+    "contact.title": "Contact",
+    "contact.desc": "This form is for practice. It does not send a real email.",
+    "contact.name": "Name",
+    "contact.email": "Email",
+    "contact.message": "Message",
+    "contact.send": "Send",
+    "form.nameEmpty": "Please enter your name.",
+    "form.emailEmpty": "Please enter your email.",
+    "form.emailWrong": "Please enter a valid email. Example: name@example.com",
+    "form.messageEmpty": "Please enter a message.",
+    "form.success": "Thank you, {name}! Your message was checked successfully.",
+    "footer.rights": "All rights reserved.",
+    "top.label": "Go to top",
+  },
+  id: {
+    "page.title": "Adam Damiri | Perkenalan",
+    "lang.switch": "Ganti ke bahasa Inggris",
+    "nav.about": "Tentang",
+    "nav.skills": "Keahlian",
+    "nav.projects": "Proyek",
+    "nav.contact": "Kontak",
+    "menu.open": "Buka menu",
+    "menu.close": "Tutup menu",
+    "theme.toDark": "Ganti ke mode gelap",
+    "theme.toLight": "Ganti ke mode terang",
+    "hero.greeting": "Halo, saya",
+    "hero.intro": "Teruslah bermimpi hingga kamu tidak bisa tidur untuk mewujudkannya.",
+    "hero.btnProjects": "Lihat proyek saya",
+    "hero.btnContact": "Hubungi saya",
+    "about.title": "Tentang Saya",
+    "about.alt": "Foto Adam Damiri",
+    "about.p1": "Halo, saya Adam Damiri dari Indonesia.",
+    "about.p2": "Sebagai seorang engineer, saya ingin membuat hal-hal menjadi mudah lagi di bidang teknologi.",
+    "about.p3": "Tujuan saya adalah membuat teknologi di bidang pendidikan.",
+    "skills.title": "Keahlian",
+    "projects.title": "Proyek",
+    "projects.desc": "Repository publik saya di GitHub.",
+    "projects.loading": "Memuat proyek...",
+    "projects.error": "Tidak dapat memuat proyek.",
+    "projects.retry": "Coba lagi",
+    "projects.empty": "Belum ada proyek untuk ditampilkan.",
+    "projects.all": "Semua",
+    "projects.other": "Lainnya",
+    "projects.noDesc": "Belum ada deskripsi.",
+    "projects.view": "Lihat di GitHub →",
+    "contact.title": "Kontak",
+    "contact.desc": "Formulir ini untuk latihan. Tidak mengirim email sungguhan.",
+    "contact.name": "Nama",
+    "contact.email": "Email",
+    "contact.message": "Pesan",
+    "contact.send": "Kirim",
+    "form.nameEmpty": "Silakan isi nama kamu.",
+    "form.emailEmpty": "Silakan isi email kamu.",
+    "form.emailWrong": "Silakan isi email yang benar. Contoh: nama@contoh.com",
+    "form.messageEmpty": "Silakan isi pesan.",
+    "form.success": "Terima kasih, {name}! Pesanmu berhasil diperiksa.",
+    "footer.rights": "Hak cipta dilindungi.",
+    "top.label": "Kembali ke atas",
+  },
+};
+
+function getFirstLanguage() {
+  const savedLang = localStorage.getItem(LANG_KEY);
+  return savedLang === "id" || savedLang === "en" ? savedLang : "en";
+}
+
+let lang = getFirstLanguage(); // state
+
+// t("key") gives the text in the current language
+function t(key) {
+  return TEXT[lang][key];
+}
+
+/* ---------------------------------------------------------
    Example: mobile menu
    --------------------------------------------------------- */
 const menuToggle = document.querySelector("#menu-toggle");
@@ -24,7 +135,7 @@ function renderMenu() {
   navMenu.classList.toggle("is-open", isMenuOpen);
   menuToggle.classList.toggle("is-open", isMenuOpen);
   menuToggle.setAttribute("aria-expanded", String(isMenuOpen));
-  menuToggle.setAttribute("aria-label", isMenuOpen ? "Close menu" : "Open menu");
+  menuToggle.setAttribute("aria-label", isMenuOpen ? t("menu.close") : t("menu.open"));
 }
 
 // event: click the menu button
@@ -64,7 +175,7 @@ function renderTheme() {
   document.documentElement.setAttribute("data-theme", theme);
   themeToggle.textContent = isDark ? "☀️" : "🌙";
   themeToggle.setAttribute("aria-pressed", String(isDark));
-  themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+  themeToggle.setAttribute("aria-label", isDark ? t("theme.toLight") : t("theme.toDark"));
 }
 
 // event: click the theme button
@@ -143,36 +254,44 @@ const form = document.querySelector("#contact-form");
 const formSuccess = document.querySelector("#form-success");
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+// The errors keep a text key (not the text), so they can change language
+let formErrors = {}; // state: { field: "text key" }
+let successName = ""; // state: name for the success message
+
 function validate(values) {
   const errors = {};
 
   if (values.name === "") {
-    errors.name = "Please enter your name.";
+    errors.name = "form.nameEmpty";
   }
 
   if (values.email === "") {
-    errors.email = "Please enter your email.";
+    errors.email = "form.emailEmpty";
   } else if (!EMAIL_PATTERN.test(values.email)) {
-    errors.email = "Please enter a valid email. Example: name@example.com";
+    errors.email = "form.emailWrong";
   }
 
   if (values.message === "") {
-    errors.message = "Please enter a message.";
+    errors.message = "form.messageEmpty";
   }
 
   return errors;
 }
 
-function renderFormErrors(errors) {
+function renderForm() {
   ["name", "email", "message"].forEach((field) => {
     const input = document.querySelector(`#${field}`);
     const errorText = document.querySelector(`#${field}-error`);
-    const message = errors[field] || "";
+    const message = formErrors[field] ? t(formErrors[field]) : "";
 
     errorText.textContent = message; // error appears under its own field
     input.closest(".form-group").classList.toggle("has-error", message !== "");
     input.setAttribute("aria-invalid", String(message !== ""));
   });
+
+  formSuccess.textContent = successName === ""
+    ? ""
+    : t("form.success").replace("{name}", successName);
 }
 
 // event: submit the form
@@ -185,31 +304,28 @@ form.addEventListener("submit", (event) => {
     message: form.message.value.trim(),
   };
 
-  const errors = validate(values); // state change
-  renderFormErrors(errors); // render
-
-  const hasError = Object.keys(errors).length > 0;
+  formErrors = validate(values); // state change
+  const hasError = Object.keys(formErrors).length > 0;
+  successName = hasError ? "" : values.name; // state change
+  renderForm(); // render
 
   if (hasError) {
-    formSuccess.textContent = "";
-    const firstErrorField = Object.keys(errors)[0];
+    const firstErrorField = Object.keys(formErrors)[0];
     document.querySelector(`#${firstErrorField}`).focus();
     return;
   }
 
-  formSuccess.textContent = `Thank you, ${values.name}! Your message was checked successfully.`;
   form.reset();
 });
 
 // event: typing in a field → remove its error
 form.addEventListener("input", (event) => {
-  const group = event.target.closest(".form-group");
-  if (group && group.classList.contains("has-error")) {
-    group.classList.remove("has-error");
-    group.querySelector(".error-msg").textContent = "";
-    event.target.setAttribute("aria-invalid", "false");
+  const field = event.target.id;
+  if (formErrors[field] || successName !== "") {
+    formErrors = { ...formErrors, [field]: undefined }; // state change
+    successName = ""; // state change
+    renderForm(); // render
   }
-  formSuccess.textContent = "";
 });
 
 /* ---------------------------------------------------------
@@ -217,9 +333,15 @@ form.addEventListener("input", (event) => {
    --------------------------------------------------------- */
 const projectStatus = document.querySelector("#project-status");
 const projectGrid = document.querySelector("#project-grid");
+const projectFilters = document.querySelector("#project-filters");
 
 // state: "loading" | "success" | "error" | "empty"
 let projectState = { status: "loading", repos: [] };
+let activeLanguage = "all"; // state for the bonus filter: "all" or a language
+
+function getRepoLanguage(repo) {
+  return repo.language || "other";
+}
 
 function createProjectCard(repo) {
   const card = document.createElement("article");
@@ -229,13 +351,13 @@ function createProjectCard(repo) {
   title.textContent = repo.name;
 
   const description = document.createElement("p");
-  description.textContent = repo.description || "No description yet.";
+  description.textContent = repo.description || t("projects.noDesc");
 
   const meta = document.createElement("div");
   meta.className = "project-meta";
 
   const language = document.createElement("span");
-  language.textContent = `💻 ${repo.language || "Other"}`;
+  language.textContent = `💻 ${repo.language || t("projects.other")}`;
 
   const stars = document.createElement("span");
   stars.textContent = `⭐ ${repo.stargazers_count || 0}`;
@@ -247,7 +369,7 @@ function createProjectCard(repo) {
   link.href = repo.html_url;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
-  link.textContent = "View on GitHub →";
+  link.textContent = t("projects.view");
 
   card.append(title, description, meta, link);
   return card;
@@ -256,20 +378,21 @@ function createProjectCard(repo) {
 function renderProjects() {
   projectStatus.textContent = "";
   projectGrid.textContent = "";
+  projectFilters.textContent = "";
 
   if (projectState.status === "loading") {
-    projectStatus.textContent = "Loading projects...";
+    projectStatus.textContent = t("projects.loading");
     return;
   }
 
   if (projectState.status === "error") {
     const message = document.createElement("span");
-    message.textContent = "Cannot load projects.";
+    message.textContent = t("projects.error");
 
     const retryButton = document.createElement("button");
     retryButton.type = "button";
     retryButton.className = "btn btn-outline";
-    retryButton.textContent = "Try again";
+    retryButton.textContent = t("projects.retry");
     retryButton.addEventListener("click", loadProjects); // event: retry
 
     projectStatus.append(message, retryButton);
@@ -277,14 +400,65 @@ function renderProjects() {
   }
 
   if (projectState.status === "empty") {
-    projectStatus.textContent = "No projects to show.";
+    projectStatus.textContent = t("projects.empty");
     return;
   }
 
-  projectState.repos.forEach((repo) => {
+  renderFilters();
+
+  const shownRepos = activeLanguage === "all"
+    ? projectState.repos
+    : projectState.repos.filter((repo) => getRepoLanguage(repo) === activeLanguage);
+
+  shownRepos.forEach((repo) => {
     projectGrid.append(createProjectCard(repo));
   });
 }
+
+/* Bonus: filter buttons by language */
+function renderFilters() {
+  const languages = ["all", ...new Set(projectState.repos.map(getRepoLanguage))];
+
+  // With only one language, a filter is not useful
+  if (languages.length <= 2) {
+    activeLanguage = "all";
+    return;
+  }
+
+  if (!languages.includes(activeLanguage)) {
+    activeLanguage = "all";
+  }
+
+  languages.forEach((language) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "filter-btn";
+    button.dataset.language = language;
+
+    if (language === "all") {
+      button.textContent = t("projects.all");
+    } else if (language === "other") {
+      button.textContent = t("projects.other");
+    } else {
+      button.textContent = language;
+    }
+
+    const isActive = language === activeLanguage;
+    button.classList.toggle("is-active", isActive);
+    button.setAttribute("aria-pressed", String(isActive));
+    projectFilters.append(button);
+  });
+}
+
+// event: click a filter button
+projectFilters.addEventListener("click", (event) => {
+  const button = event.target.closest(".filter-btn");
+  if (!button) {
+    return;
+  }
+  activeLanguage = button.dataset.language; // state change
+  renderProjects(); // render
+});
 
 async function loadProjects() {
   projectState = { status: "loading", repos: [] }; // state change
@@ -320,3 +494,83 @@ loadProjects();
    Small extras
    --------------------------------------------------------- */
 document.querySelector("#year").textContent = new Date().getFullYear();
+
+/* ---------------------------------------------------------
+   Bonus: typing effect in the Hero
+   --------------------------------------------------------- */
+const heroIntroFull = document.querySelector("#hero-intro-full");
+const heroIntroTyped = document.querySelector("#hero-intro-typed");
+const TYPING_SPEED = 45; // milliseconds for each letter
+
+let typedLength = 0; // state: how many letters are shown
+let typingTimer = null;
+
+function renderTyping() {
+  const fullText = t("hero.intro");
+  heroIntroTyped.textContent = fullText.slice(0, typedLength);
+  heroIntroTyped.classList.toggle("is-typing", typedLength < fullText.length);
+}
+
+function startTyping() {
+  clearInterval(typingTimer);
+
+  const fullText = t("hero.intro");
+  heroIntroFull.textContent = fullText; // full text for screen readers
+
+  // People who turn off animations see the full sentence at once
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  typedLength = reduceMotion ? fullText.length : 0; // state change
+  renderTyping(); // render
+
+  if (reduceMotion) {
+    return;
+  }
+
+  // event: the timer ticks
+  typingTimer = setInterval(() => {
+    typedLength += 1; // state change
+    renderTyping(); // render
+    if (typedLength >= fullText.length) {
+      clearInterval(typingTimer);
+    }
+  }, TYPING_SPEED);
+}
+
+/* ---------------------------------------------------------
+   Bonus: English / Indonesian button
+   --------------------------------------------------------- */
+const langToggle = document.querySelector("#lang-toggle");
+
+function renderLanguage() {
+  document.documentElement.lang = lang;
+  document.title = t("page.title");
+
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    element.textContent = t(element.dataset.i18n);
+  });
+  document.querySelectorAll("[data-i18n-label]").forEach((element) => {
+    element.setAttribute("aria-label", t(element.dataset.i18nLabel));
+  });
+  document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
+    element.alt = t(element.dataset.i18nAlt);
+  });
+
+  langToggle.textContent = lang === "en" ? "ID" : "EN"; // shows the other language
+  langToggle.setAttribute("aria-label", t("lang.switch"));
+
+  // Texts made by JavaScript are rendered again in the new language
+  renderMenu();
+  renderTheme();
+  renderForm();
+  renderProjects();
+  startTyping();
+}
+
+// event: click the language button
+langToggle.addEventListener("click", () => {
+  lang = lang === "en" ? "id" : "en"; // state change
+  localStorage.setItem(LANG_KEY, lang); // keep it after reload
+  renderLanguage(); // render
+});
+
+renderLanguage(); // first render when the page opens

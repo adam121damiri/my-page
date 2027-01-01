@@ -195,6 +195,26 @@ a {
   transform: rotate(20deg);
 }
 
+/* Bonus: English / Indonesian button */
+.lang-toggle {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background-color: var(--color-card);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.lang-toggle:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
 /* ===== Hero ===== */
 .hero {
   min-height: 100vh;
@@ -222,6 +242,30 @@ a {
   max-width: 560px;
   margin: 0 0 32px;
   min-height: 1.6em;
+  /* Bonus typing effect: both spans sit in the same place */
+  display: grid;
+}
+
+.hero-intro > span {
+  grid-area: 1 / 1;
+}
+
+/* The full text is invisible, but it keeps the space and screen readers read it */
+.hero-intro-full {
+  color: transparent;
+}
+
+.hero-intro-typed.is-typing::after {
+  content: "|";
+  margin-left: 2px;
+  color: var(--color-primary);
+  animation: blink 0.8s step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
 }
 
 .hero-buttons {
@@ -350,6 +394,40 @@ a {
 
 .project-status:empty {
   display: none;
+}
+
+/* Bonus: filter buttons by language */
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.project-filters:empty {
+  display: none;
+}
+
+.filter-btn {
+  padding: 6px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background-color: var(--color-card);
+  color: var(--color-text);
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition), color var(--transition);
+}
+
+.filter-btn:hover {
+  border-color: var(--color-primary);
+}
+
+.filter-btn.is-active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-bg);
 }
 
 .project-status .btn {

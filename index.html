@@ -25,11 +25,15 @@
       </button>
 
       <ul class="nav-menu" id="nav-menu">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#about" data-i18n="nav.about">About</a></li>
+        <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+        <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
       </ul>
+
+      <!-- Bonus: switch between English and Indonesian -->
+      <button class="lang-toggle" id="lang-toggle" type="button"
+              aria-label="Switch to Indonesian">ID</button>
 
       <button class="theme-toggle" id="theme-toggle" type="button"
               aria-label="Switch to dark mode" aria-pressed="false">🌙</button>
@@ -40,12 +44,16 @@
     <!-- ===== Hero ===== -->
     <section class="hero" id="hero">
       <div class="container hero-inner">
-        <p class="hero-greeting">Hello, I am</p>
+        <p class="hero-greeting" data-i18n="hero.greeting">Hello, I am</p>
         <h1 class="hero-name">Adam Damiri</h1>
-        <p class="hero-intro" id="hero-intro">Keep dreaming until you cannot sleep, so you can make it come true.</p>
+        <!-- Bonus: typing effect. The first span keeps the full text for screen readers and saves space. -->
+        <p class="hero-intro" id="hero-intro">
+          <span class="hero-intro-full" id="hero-intro-full">Keep dreaming until you cannot sleep, so you can make it come true.</span>
+          <span class="hero-intro-typed" id="hero-intro-typed" aria-hidden="true"></span>
+        </p>
         <div class="hero-buttons">
-          <a href="#projects" class="btn btn-primary">See my projects</a>
-          <a href="#contact" class="btn btn-outline">Contact me</a>
+          <a href="#projects" class="btn btn-primary" data-i18n="hero.btnProjects">See my projects</a>
+          <a href="#contact" class="btn btn-outline" data-i18n="hero.btnContact">Contact me</a>
         </div>
       </div>
     </section>
@@ -53,13 +61,13 @@
     <!-- ===== HTML-1: About ===== -->
     <section class="section reveal" id="about" aria-labelledby="about-title">
       <div class="container about-inner">
-        <img src="images/profile.jpg" alt="Photo of Adam Damiri"
+        <img src="images/profile.jpg" alt="Photo of Adam Damiri" data-i18n-alt="about.alt"
              class="about-image" width="240" height="240">
         <div class="about-text">
-          <h2 class="section-title" id="about-title">About Me</h2>
-          <p>Hello, I am Adam Damiri from Indonesia.</p>
-          <p>As an engineer, I want to make things easy again in the field of technology.</p>
-          <p>My goal is to build technology for education.</p>
+          <h2 class="section-title" id="about-title" data-i18n="about.title">About Me</h2>
+          <p data-i18n="about.p1">Hello, I am Adam Damiri from Indonesia.</p>
+          <p data-i18n="about.p2">As an engineer, I want to make things easy again in the field of technology.</p>
+          <p data-i18n="about.p3">My goal is to build technology for education.</p>
         </div>
       </div>
     </section>
@@ -67,7 +75,7 @@
     <!-- ===== HTML-2: Skills ===== -->
     <section class="section reveal" id="skills" aria-labelledby="skills-title">
       <div class="container">
-        <h2 class="section-title" id="skills-title">Skills</h2>
+        <h2 class="section-title" id="skills-title" data-i18n="skills.title">Skills</h2>
         <ul class="skills-list">
           <li class="skill-item">Claude AI Setup</li>
           <li class="skill-item">Quiz Game</li>
@@ -80,9 +88,11 @@
     <!-- ===== HTML-3: Projects (cards are added by JavaScript) ===== -->
     <section class="section reveal" id="projects" aria-labelledby="projects-title">
       <div class="container">
-        <h2 class="section-title" id="projects-title">Projects</h2>
-        <p class="section-desc">My public repositories on GitHub.</p>
+        <h2 class="section-title" id="projects-title" data-i18n="projects.title">Projects</h2>
+        <p class="section-desc" data-i18n="projects.desc">My public repositories on GitHub.</p>
         <div class="project-status" id="project-status" aria-live="polite"></div>
+        <!-- Bonus: filter buttons by language (added by JavaScript) -->
+        <div class="project-filters" id="project-filters" aria-label="Filter projects by language"></div>
         <div class="project-grid" id="project-grid"></div>
       </div>
     </section>
@@ -90,29 +100,29 @@
     <!-- ===== HTML-4: Contact ===== -->
     <section class="section reveal" id="contact" aria-labelledby="contact-title">
       <div class="container">
-        <h2 class="section-title" id="contact-title">Contact</h2>
-        <p class="section-desc">This form is for practice. It does not send a real email.</p>
+        <h2 class="section-title" id="contact-title" data-i18n="contact.title">Contact</h2>
+        <p class="section-desc" data-i18n="contact.desc">This form is for practice. It does not send a real email.</p>
 
         <form class="contact-form" id="contact-form" novalidate>
           <div class="form-group">
-            <label for="name">Name</label>
+            <label for="name" data-i18n="contact.name">Name</label>
             <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error">
             <p class="error-msg" id="name-error"></p>
           </div>
 
           <div class="form-group">
-            <label for="email">Email</label>
+            <label for="email" data-i18n="contact.email">Email</label>
             <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error">
             <p class="error-msg" id="email-error"></p>
           </div>
 
           <div class="form-group">
-            <label for="message">Message</label>
+            <label for="message" data-i18n="contact.message">Message</label>
             <textarea id="message" name="message" rows="5" aria-describedby="message-error"></textarea>
             <p class="error-msg" id="message-error"></p>
           </div>
 
-          <button type="submit" class="btn btn-primary">Send</button>
+          <button type="submit" class="btn btn-primary" data-i18n="contact.send">Send</button>
           <p class="form-success" id="form-success" aria-live="polite"></p>
         </form>
       </div>
@@ -122,12 +132,12 @@
   <!-- ===== Footer ===== -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; <span id="year">2027</span> Adam Damiri. All rights reserved.</p>
+      <p>&copy; <span id="year">2027</span> Adam Damiri. <span data-i18n="footer.rights">All rights reserved.</span></p>
       <a href="https://github.com/adam121damiri" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
   </footer>
 
   <!-- Go to top button (JS-2) -->
-  <button class="top-button" id="top-button" type="button" aria-label="Go to top">↑</button>
+  <button class="top-button" id="top-button" type="button" aria-label="Go to top" data-i18n-label="top.label">↑</button>
 </body>
 </html>
