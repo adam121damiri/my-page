@@ -9,7 +9,7 @@
    Settings
    --------------------------------------------------------- */
 const GITHUB_ID = "adam121damiri";
-const USE_SAMPLE_DATA = true; // true = practice file, false = real GitHub API
+const USE_SAMPLE_DATA = false; // true = practice file, false = real GitHub API
 const SAMPLE_DATA_URL = "data/sample-repos.json";
 
 /* ---------------------------------------------------------
