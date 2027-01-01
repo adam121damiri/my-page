@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal introduction page of Adam Damiri">
+  <title>Adam Damiri | Introduction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- ===== Header & navigation ===== -->
+  <header class="site-header" id="site-header">
+    <nav class="nav container" aria-label="Main menu">
+      <a href="#hero" class="nav-logo">Adam Damiri</a>
+
+      <button class="menu-toggle" id="menu-toggle" type="button"
+              aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+      </button>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <button class="theme-toggle" id="theme-toggle" type="button"
+              aria-label="Switch to dark mode" aria-pressed="false">🌙</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="hero">
+      <div class="container hero-inner">
+        <p class="hero-greeting">Hello, I am</p>
+        <h1 class="hero-name">Adam Damiri</h1>
+        <p class="hero-intro" id="hero-intro">I build small tools that make daily work easier.</p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">See my projects</a>
+          <a href="#contact" class="btn btn-outline">Contact me</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HTML-1: About ===== -->
+    <section class="section reveal" id="about" aria-labelledby="about-title">
+      <div class="container about-inner">
+        <img src="images/profile.svg" alt="Avatar illustration of Adam Damiri"
+             class="about-image" width="240" height="240">
+        <div class="about-text">
+          <h2 class="section-title" id="about-title">About Me</h2>
+          <p>I am a graduate student who is learning web development step by step.</p>
+          <p>I am interested in technology for health and in making information easy to understand.</p>
+          <p>In the future, I want to become a developer who builds useful services for many people.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HTML-2: Skills ===== -->
+    <section class="section reveal" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <h2 class="section-title" id="skills-title">Skills</h2>
+        <ul class="skills-list">
+          <li class="skill-item">HTML</li>
+          <li class="skill-item">CSS</li>
+          <li class="skill-item">JavaScript</li>
+          <li class="skill-item">Git &amp; GitHub</li>
+          <li class="skill-item">Python</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== HTML-3: Projects (cards are added by JavaScript) ===== -->
+    <section class="section reveal" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <h2 class="section-title" id="projects-title">Projects</h2>
+        <p class="section-desc">My public repositories on GitHub.</p>
+        <div class="project-status" id="project-status" aria-live="polite"></div>
+        <div class="project-grid" id="project-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===== HTML-4: Contact ===== -->
+    <section class="section reveal" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 class="section-title" id="contact-title">Contact</h2>
+        <p class="section-desc">This form is for practice. It does not send a real email.</p>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error">
+            <p class="error-msg" id="name-error"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" aria-describedby="email-error">
+            <p class="error-msg" id="email-error"></p>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" aria-describedby="message-error"></textarea>
+            <p class="error-msg" id="message-error"></p>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Send</button>
+          <p class="form-success" id="form-success" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2027</span> Adam Damiri. All rights reserved.</p>
+      <a href="https://github.com/adam121damiri" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </footer>
+
+  <!-- Go to top button (JS-2) -->
+  <button class="top-button" id="top-button" type="button" aria-label="Go to top">↑</button>
+</body>
+</html>
